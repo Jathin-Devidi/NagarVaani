@@ -1,54 +1,87 @@
-# NagarVaani
+# NagarVaani — Multilingual AI Civic Command & Accountability
 
-**Build to Ship Hackathon Submission — Multilingual AI-Agent Civic Grievance & Accountability Platform**
+> **Build to Ship Hackathon Submission** · **Speak · Report · See Change**  
+> Multilingual civic grievance platform (**English · తెలుగు · हिन्दी**) with autonomous triage, weather-aware SLA escalation, official PDF/email dispatch to **GHMC / HMWSSB**, and two-way WhatsApp **Resolution Truth ("Paper vs. Reality")** verification.
 
-NagarVaani helps residents report local civic infrastructure issues (drainage overflow, water logging, broken streetlights, garbage pileups, road damage) by **voice, text, photo/video, or WhatsApp** in **English, Telugu (`తెలుగు`), or Hindi (`हिन्दी`)** (including code-mixing), routes formal complaints with an Official Grievance Dossier PDF directly to the right **GHMC / HMWSSB** office, and closes the accountability gap with **Resolution Truth ("Paper vs. Reality")** verification.
+---
+
+## Why NagarVaani?
+Most civic apps are one-way complaint boxes where tickets disappear or get falsely marked **"Solved"** on paper while the drain is still overflowing. **NagarVaani** solves the entire accountability loop:
+1. **Zero-Friction Multilingual Intake**: Residents speak or type in Telugu, Hindi, or English (including code-mixing), attach photos/videos, or message the WhatsApp bot.
+2. **Autonomous Evidence-Backed Triage**: Resolves exact GHMC Ward/Zone, checks live Open-Meteo rainfall to dynamically upgrade flood/drainage hazards, and generates an **Official Grievance Dossier (PDF)**.
+3. **Resolution Truth ("Paper vs. Reality")**: When a municipal officer replies `FIXED <CASE_ID>` (no portal login required), NagarVaani polls the affected residents on WhatsApp (`✅ Yes, It's Fixed` / `❌ Still Broken`). If rejected, the case **auto-reopens** and triggers an **Escalated L1** email to the Zonal Commissioner.
+
+---
 
 ## Tech Stack
-| Layer | Technologies |
+
+| Layer | Technologies & Libraries |
 | :--- | :--- |
-| **Frontend** | React, Vite, Tailwind CSS, Leaflet (Esri Satellite + OSM + Photon geocoder), AudioWorklet + Web Speech API (`te-IN`/`hi-IN`/`en-IN`) |
-| **Backend** | Python, FastAPI, SQLite, Pydantic, ReportLab (Official Grievance Dossier PDF), `httpx` |
-| **AI & Multimodal** | Google Gemini (`google-genai`) structured outputs, audio transcription & vision proof verification, Groq `whisper-large-v3-turbo` (WhatsApp voice notes) |
-| **Geo & Weather** | GeoJSON Ward/Zone boundaries (`wards.geojson`), Open-Meteo real-time rainfall forecast (6h/24h dynamic SLA escalation), OpenStreetMap Nominatim + Photon |
-| **Dispatch & Messaging** | Idempotent `email_outbox` worker (SMTP / Dry Run / Sandbox / Live), Two-Way WhatsApp Agent (Meta Cloud API / Twilio / interactive Resolution Truth poll) |
+| **Frontend** | React 19, Vite, Tailwind CSS, Leaflet (Esri Satellite + OSM Street + Photon & Nominatim geocoding), AudioWorklet (16 kHz PCM) + Web Speech API (`te-IN` / `hi-IN` / `en-IN`) |
+| **Backend** | Python, FastAPI, SQLite, Pydantic, ReportLab (styled A4 Grievance Dossier PDF), `httpx` |
+| **AI & Multimodal** | Google Gemini (`google-genai`) structured JSON outputs, live audio transcription & vision proof verification; Groq `whisper-large-v3-turbo` for WhatsApp voice notes |
+| **Geo & Weather** | GeoJSON Ward/Zone boundaries (`wards.geojson` + Nominatim Ward/Zone fallback), Open-Meteo real-time rainfall forecast, OpenCity flood-risk points |
+| **Dispatch & Messaging** | Idempotent `email_outbox` worker (SMTP / Dry Run / Sandbox / Live), Two-Way WhatsApp Agent (Meta Cloud API / Twilio / interactive Resolution Truth buttons) |
 
-## End-to-End Agent Workflow
+---
 
+## Agentic Workflow Diagram
+
+```mermaid
+flowchart TD
+    A["Resident Input<br/>(Web Voice/Text/Media or WhatsApp Voice + Pin)"] --> B["Voice & Media Agents<br/>(dictation/parser.py · dispatch/attachments.py)"]
+    B --> C["Intake Agent<br/>(agents/intake.py: EN/TE/HI + sewage_suspected)"]
+    C --> D["Safety Guard Agent<br/>(agents/safety.py: deterministic tel:112)"]
+    C --> E["Geo & Weather Context Agent<br/>(geo/context.py: wards.geojson + Open-Meteo)"]
+    E --> F["Triage & Dynamic SLA Agent<br/>(agents/triage.py: >=5mm rain -> URGENT + DRF)"]
+    F --> G["Cluster & Deduplication Agent<br/>(agents/cluster.py: 150m radius auto-merge)"]
+    G --> H["Complaint & Dossier Agent<br/>(agents/complaint.py + dispatch/dossier.py PDF)"]
+    H --> I{"Resident Consent<br/>& Recipient Plan"}
+    I --> J["Email Outbox Worker<br/>(dispatch/outbox.py -> GHMC / HMWSSB)"]
+    I --> K["WhatsApp Agent<br/>(agents/whatsapp.py -> 'Forwarded to GHMC')"]
+    J --> L["Follow-Up & Escalation Agent<br/>(agents/followup.py: SLA L1/L2/L3)"]
+    K --> M["Officer Zero-Login Reply<br/>(FIXED CASE_ID / Magic Link)"]
+    M --> N["Resolution Truth Poll<br/>(WhatsApp Interactive Buttons)"]
+    N -->|Yes, Fixed| O["Verified Closed"]
+    N -->|Still Broken| P["Auto-Reopened + Escalated L1 Email"]
 ```
-RESIDENT (Web Voice/Text/Photo/Video OR WhatsApp Voice + Pin)
-   │
-   ├──► [1] Intake & Transcription (EN / TE / HI native scripts, PII redaction)
-   │
-   ├──► [2] Safety Guard (deterministic tel:112 banner on live wire, fire, flooding in home)
-   │
-   ├──► [3] Geo + Weather Triage (wards.geojson + Nominatim + Open-Meteo >= 5mm rain -> URGENT + DRF)
-   │
-   ├──► [4] Cluster Auto-Merge (150m radius -> increments Families Affected + cluster_update)
-   │
-   ├──► [5] Official Dossier + Recipient Resolution (OfficialCivicDossier + PDF + recipients.json)
-   │
-   └──► [6] Consented Dispatch & Two-Way WhatsApp Loop
-           ├── Email Outbox (Dry Run / Sandbox / Live) -> GHMC / HMWSSB Office
-           ├── WhatsApp Confirmation ("Forwarded to GHMC office")
-           ├── Officer Zero-Login Reply: FIXED <CASE_ID>
-           └── Citizen Resolution Truth Poll:
-                 ├── ✅ Yes, It's Fixed -> Verified Closed
-                 └── ❌ Still Broken     -> Auto-Reopened + Escalated L1 Email
-```
+
+---
+
+## Agents Used in NagarVaani
+
+| Agent | Module | Role & Responsibilities | Reliability / Fallback |
+| :--- | :--- | :--- | :--- |
+| **Orchestrator Agent** | `backend/agents/orchestrator.py` | Coordinates multi-step tool calling across intake, geo, triage, safety, and complaint drafting (capped at 8 steps). | Deterministic sequential pipeline fallback |
+| **Intake Agent** | `backend/agents/intake.py` | Extracts `issue_type`, `location_text`, `duration_days`, `water_in_homes`, `sewage_suspected`, `vulnerable`, and language (`en`/`te`/`hi`). | Regex + multilingual keyword rules |
+| **Safety Guard Agent** | `backend/agents/safety.py` | Detects immediate life-safety hazards (live wire, fire, collapse, indoor sewage/flooding) and surfaces `tel:112` immediately. | 100% deterministic; LLM cannot downgrade |
+| **Voice Dictation Agent** | `backend/dictation/parser.py`, `useDictation.js` | Real-time multilingual speech-to-text (`te`/`hi`/`en` + code-mixing) over `WS /dictation/ws`, Web Speech API, and MediaRecorder fallback. | 3-layer automatic engine failover + PII redaction |
+| **Vision Proof Agent** | `backend/dispatch/attachments.py` | Validates media by magic bytes, strips EXIF GPS, verifies photo matches claim, and flags identifiable faces/plates. | Pure-Python JPEG EXIF stripper if Pillow/LLM absent |
+| **Geo & Weather Agent** | `backend/geo/context.py`, `boundaries.py` | Resolves coordinates against `wards.geojson`, Nominatim Ward/Zone fallback, flood-risk points, and Open-Meteo rainfall. | Nominatim Ward/Zone regex + landmark dictionary |
+| **Triage & Dynamic SLA Agent** | `backend/agents/triage.py` | Routes to GHMC / HMWSSB / DRF; upgrades drain/waterlogging/road issues to `Urgent` if Open-Meteo forecasts `>= 5 mm` rain. | Deterministic routing & severity matrix |
+| **Cluster Agent** | `backend/agents/cluster.py` | Merges duplicate reports within 150 m, increments `affected_count`, boosts priority at 3+ families, and queues `cluster_update`. | Deduplicated per cluster per 24 simulated hours |
+| **Complaint & Dossier Agent** | `backend/agents/complaint.py`, `dossier.py` | Builds `OfficialCivicDossier`, formal bilingual email, and styled A4 Grievance Dossier PDF (`GET /cases/{id}/dossier.pdf`). | Deterministic template + pure-Python PDF fallback |
+| **Outbox & Escalation Agent** | `backend/dispatch/outbox.py`, `followup.py` | Manages idempotent `email_outbox`, exponential-backoff retries, bounce fallback, authority replies, and SLA escalations. | `dry_run` / `sandbox` guards + official hand-off |
+| **WhatsApp Two-Way Agent** | `backend/agents/whatsapp.py`, `whatsapp_routes.py` | Sends lifecycle updates (`issue_taken`, `email_sent`, `resolution_check`), handles `FIXED <CASE_ID>`, and runs Resolution Truth polls. | Works in `dry_run`, Meta Cloud API, or Twilio |
+
+---
 
 ## Quick Start (Local)
+
 ```powershell
-# 1. Backend
+# 1. Backend (FastAPI + SQLite)
 cd backend
 .\.venv\Scripts\pip.exe install -r requirements.txt
 .\.venv\Scripts\uvicorn.exe main:app --reload --port 8000
 
-# 2. Frontend
+# 2. Frontend (React + Vite)
 cd ..\frontend
 npm install
 npm run dev
 ```
+
+### Seed 15-Case Hyderabad Demo Dataset
+Open the dashboard at `http://localhost:5173/dashboard` and click **Seed 15-Case Hyderabad Demo** (or `POST /dev/seed`) to load `backend/data/seed_hyderabad_issues.json` across 8 GHMC wards, 3 active clusters, SLA breaches, and Paper vs. Reality cases.
 
 ---
 
