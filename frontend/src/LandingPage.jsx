@@ -11,7 +11,7 @@ const CHARMINAR_FALLBACK =
   'https://commons.wikimedia.org/wiki/Special:FilePath/Charminar-Pride_of_Hyderabad.jpg?width=1280'
 
 const GREEN_ROAD_FALLBACK =
-  'https://commons.wikimedia.org/wiki/Special:FilePath/Outer_Ring_Road,_Hyderabad.jpg?width=1280'
+  'https://images.unsplash.com/photo-1634887070592-d09166bc0733?auto=format&fit=crop&w=900&q=80'
 
 const DRAINAGE_OVERFLOW_FALLBACK =
   'https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=900&q=80'
