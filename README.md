@@ -1,23 +1,38 @@
-# NagarVaani — Multilingual AI Civic Command & Accountability
+# 🚀 NagarVaani
 
-> **Build to Ship Hackathon Submission** · **Speak · Report · See Change**  
-> Multilingual civic grievance platform (**English · తెలుగు · हिन्दी**) with autonomous triage, weather-aware SLA escalation, official PDF/email dispatch to **GHMC / HMWSSB**, and two-way WhatsApp **Resolution Truth ("Paper vs. Reality")** verification.
+> India's Multilingual, Weather-Aware Autonomous Civic Command & Accountability Platform — **Speak · Report · See Change**
+
+<p align="left">
+  <img src="https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/TailwindCSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="TailwindCSS v4" />
+  <img src="https://img.shields.io/badge/FastAPI-Python-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/SQLite-WAL-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+  <img src="https://img.shields.io/badge/Google_Gemini-Multimodal-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
+  <img src="https://img.shields.io/badge/Leaflet-Satellite_Maps-199900?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet" />
+  <img src="https://img.shields.io/badge/Languages-EN_%7C_TE_%7C_HI-EA580C?style=for-the-badge" alt="Languages EN TE HI" />
+  <img src="https://img.shields.io/badge/Hackathon-Build_to_Ship-F59E0B?style=for-the-badge" alt="Build to Ship Hackathon" />
+</p>
 
 ---
 
-## Why NagarVaani?
-Most civic apps are one-way complaint boxes where tickets disappear or get falsely marked **"Solved"** on paper while the drain is still overflowing. **NagarVaani** solves the entire accountability loop:
-1. **Zero-Friction Multilingual Intake**: Residents speak or type in Telugu, Hindi, or English (including code-mixing), attach photos/videos, or message the WhatsApp bot.
-2. **Autonomous Evidence-Backed Triage**: Resolves exact GHMC Ward/Zone, checks live Open-Meteo rainfall to dynamically upgrade flood/drainage hazards, and generates an **Official Grievance Dossier (PDF)**.
-3. **Resolution Truth ("Paper vs. Reality")**: When a municipal officer replies `FIXED <CASE_ID>` (no portal login required), NagarVaani polls the affected residents on WhatsApp (`✅ Yes, It's Fixed` / `❌ Still Broken`). If rejected, the case **auto-reopens** and triggers an **Escalated L1** email to the Zonal Commissioner.
+## 🌟 Overview & Problem Statement
+
+Across Indian cities, millions of citizens report broken drains, flooded roads, and overflowing garbage every month. Yet most civic portals remain broken due to:
+
+- **Silent Ticket Black Holes (*Paper vs. Reality*):** Complaints disappear or get falsely marked **"Solved"** on paper while the drain is still overflowing in reality.
+- **Language & Routing Friction:** Existing civic apps are English-first, form-heavy, and force residents to guess whether an issue belongs to **GHMC**, **HMWSSB**, or **DRF**.
+- **Static SLAs & Fragmented Duplicates:** Severe monsoon hazards are treated like routine requests, while 10 neighbors reporting the same street issue sit as isolated tickets instead of escalating priority.
+
+**NagarVaani** reimagines civic grievance redressal as an **always-on, voice-first autonomous agentic platform**. Residents can speak or type in **English, తెలుగు, or हिन्दी** (including code-mixing), upload photo/video evidence, or message WhatsApp — and an 11-agent pipeline resolves the exact ward, checks live Open-Meteo rainfall, generates an **Official A4 PDF Grievance Dossier**, dispatches it to the right municipal officer, and verifies real-world fixes via two-way WhatsApp **Resolution Truth** polls.
 
 ---
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 | Layer | Technologies & Libraries |
 | :--- | :--- |
-| **Frontend** | React 19, Vite, Tailwind CSS, Leaflet (Esri Satellite + OSM Street + Photon & Nominatim geocoding), AudioWorklet (16 kHz PCM) + Web Speech API (`te-IN` / `hi-IN` / `en-IN`) |
+| **Frontend** | React 19, Vite 8, Tailwind CSS v4, Leaflet (Esri Satellite + OSM Street + Photon & Nominatim geocoding), AudioWorklet (16 kHz PCM) + Web Speech API (`te-IN` / `hi-IN` / `en-IN`) |
 | **Backend** | Python, FastAPI, SQLite, Pydantic, ReportLab (styled A4 Grievance Dossier PDF), `httpx` |
 | **AI & Multimodal** | Google Gemini (`google-genai`) structured JSON outputs, live audio transcription & vision proof verification; Groq `whisper-large-v3-turbo` for WhatsApp voice notes |
 | **Geo & Weather** | GeoJSON Ward/Zone boundaries (`wards.geojson` + Nominatim Ward/Zone fallback), Open-Meteo real-time rainfall forecast, OpenCity flood-risk points |
@@ -25,7 +40,7 @@ Most civic apps are one-way complaint boxes where tickets disappear or get false
 
 ---
 
-## Agentic Workflow Diagram
+## 🤖 Agentic Workflow Diagram
 
 ```mermaid
 flowchart TD
@@ -48,7 +63,7 @@ flowchart TD
 
 ---
 
-## Agents Used in NagarVaani
+## 🧠 Agents Used in NagarVaani
 
 | Agent | Module | Role & Responsibilities | Reliability / Fallback |
 | :--- | :--- | :--- | :--- |
@@ -66,7 +81,7 @@ flowchart TD
 
 ---
 
-## Quick Start (Local)
+## ⚡ Quick Start (Local)
 
 ```powershell
 # 1. Backend (FastAPI + SQLite)
@@ -80,7 +95,7 @@ npm install
 npm run dev
 ```
 
-### Seed 15-Case Hyderabad Demo Dataset
+### 🌱 Seed 15-Case Hyderabad Demo Dataset
 Open the dashboard at `http://localhost:5173/dashboard` and click **Seed 15-Case Hyderabad Demo** (or `POST /dev/seed`) to load `backend/data/seed_hyderabad_issues.json` across 8 GHMC wards, 3 active clusters, SLA breaches, and Paper vs. Reality cases.
 
 ---
