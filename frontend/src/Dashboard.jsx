@@ -11,8 +11,7 @@ import NotificationsPanel from './components/NotificationsPanel'
 import HelpSupportPanel from './components/HelpSupportPanel'
 import WhatsAppPanel from './components/WhatsAppPanel'
 import CaseDetailCard from './components/CaseDetailCard'
-
-const API = 'http://localhost:8000'
+import { API_BASE as API } from './config'
 
 const DOT_COLOR = {
   urgent: 'bg-red-600',

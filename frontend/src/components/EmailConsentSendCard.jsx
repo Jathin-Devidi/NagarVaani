@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { useLanguage } from '../context/LanguageContext'
-
-const API = 'http://localhost:8000'
+import { API_BASE as API } from '../config'
 
 const MODE_BADGE = {
   dry_run: 'border-amber-200 bg-amber-50 text-amber-800',

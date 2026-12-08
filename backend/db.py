@@ -1,9 +1,15 @@
+import os
 import sqlite3, json, uuid
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-DB_PATH = Path(__file__).parent / "nagarvaani.db"
+_data_dir = os.getenv("DATA_DIR")
+DB_PATH = Path(
+    os.getenv("NAGARVAANI_DB_PATH")
+    or (str(Path(_data_dir) / "nagarvaani.db") if _data_dir else str(Path(__file__).parent / "nagarvaani.db"))
+)
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 @contextmanager
 def db():

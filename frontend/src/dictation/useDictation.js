@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import axios from 'axios'
 import { applySegmentEvent, renderSegmentsText, applyManualTextEdit } from './mergeSegments'
-
-const API_BASE = 'http://localhost:8000'
-const WS_BASE = 'ws://localhost:8000'
+import { API_BASE, WS_BASE } from '../config'
 const SPEECH_TAGS = { te: 'te-IN', hi: 'hi-IN', en: 'en-IN' }
 
 export function useDictation({ langHint = 'auto', appLang = 'en', storeTranscript = false, initialText = '', onSafetyEvent } = {}) {

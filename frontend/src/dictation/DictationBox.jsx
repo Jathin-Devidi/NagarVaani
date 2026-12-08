@@ -7,8 +7,7 @@ import AgentTraceDrawer from '../components/AgentTraceDrawer'
 import GeneratedDossierCard from '../components/GeneratedDossierCard'
 import { useDictation } from './useDictation'
 import { useLanguage } from '../context/LanguageContext'
-
-const API_BASE = 'http://localhost:8000'
+import { API_BASE } from '../config'
 const LANG_CHIPS = [
   { code: 'auto', label: 'Auto' },
   { code: 'te', label: 'తెలుగు' },

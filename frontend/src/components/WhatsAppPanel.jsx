@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { useLanguage } from '../context/LanguageContext'
-
-const API = 'http://localhost:8000'
+import { API_BASE as API } from '../config'
 
 const KIND_BADGE = {
   issue_taken: 'border-orange-200 bg-orange-50 text-orange-700',

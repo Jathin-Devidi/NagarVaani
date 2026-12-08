@@ -3,8 +3,7 @@ import { Link } from 'react-router-dom'
 import axios from 'axios'
 import DashboardNavbar from './components/DashboardNavbar'
 import CaseDetailCard from './components/CaseDetailCard'
-
-const API = 'http://localhost:8000'
+import { API_BASE as API } from './config'
 
 export default function MyComplaints() {
   const [cases, setCases] = useState([])

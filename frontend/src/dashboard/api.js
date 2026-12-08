@@ -1,6 +1,7 @@
 import axios from 'axios'
+import { API_BASE } from '../config'
 
-export const API_BASE = 'http://localhost:8000'
+export { API_BASE }
 const client = axios.create({ baseURL: API_BASE, withCredentials: true })
 
 export function buildParams(filters = {}, extra = {}) {

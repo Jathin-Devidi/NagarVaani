@@ -100,6 +100,19 @@ Open the dashboard at `http://localhost:5173/dashboard` and click **Seed 15-Case
 
 ---
 
+## ☁️ Deploy on Render
+
+This repository includes a [`render.yaml`](render.yaml) Blueprint that provisions both the **FastAPI backend** (`nagarvaani-api`) and **React/Vite static frontend** (`nagarvaani-web`):
+
+1. Push this repo to GitHub.
+2. In the [Render Dashboard](https://dashboard.render.com/), click **New + → Blueprint** and connect `Jathin-Devidi/NagarVaani`.
+3. Render reads `render.yaml` and creates:
+   - **`nagarvaani-api`** (Python Web Service, `rootDir: backend`, `uvicorn main:app --host 0.0.0.0 --port $PORT`, health check `/health`)
+   - **`nagarvaani-web`** (Static Site, `rootDir: frontend`, `npm install && npm run build`, SPA rewrite `/* → /index.html`, `VITE_API_BASE` auto-wired to `nagarvaani-api`)
+4. Add your `GEMINI_API_KEY` (and optional SMTP / WhatsApp keys) in `nagarvaani-api` → **Environment** when prompted.
+
+---
+
 ## Chosen Vertical
 **Civic Infrastructure & Local Governance (Citizen Grievance Redressal)** — designed around residents in Indian cities (modeled on Hyderabad) who face language barriers, unclear municipal department routing, ignored single complaints, and premature ticket closures.
 

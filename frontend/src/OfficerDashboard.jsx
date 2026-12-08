@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react'
 import axios from 'axios'
 import DashboardNavbar from './components/DashboardNavbar'
 import { useAuth } from './context/AuthContext'
-
-const API = 'http://localhost:8000'
+import { API_BASE as API } from './config'
 
 export default function OfficerDashboard() {
   const { user } = useAuth()

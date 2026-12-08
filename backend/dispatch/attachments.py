@@ -13,7 +13,11 @@ from pydantic import BaseModel
 
 import llm
 
-UPLOAD_ROOT = Path(__file__).resolve().parent.parent / "data" / "uploads"
+_data_dir = os.getenv("DATA_DIR")
+UPLOAD_ROOT = Path(
+    os.getenv("NAGARVAANI_UPLOAD_ROOT")
+    or (str(Path(_data_dir) / "uploads") if _data_dir else str(Path(__file__).resolve().parent.parent / "data" / "uploads"))
+)
 MAX_FILES_PER_CASE = 3
 MAX_FILE_BYTES = 5 * 1024 * 1024
 MAX_VIDEO_BYTES = 25 * 1024 * 1024

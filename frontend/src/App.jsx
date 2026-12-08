@@ -14,8 +14,7 @@ import DictationBox from './dictation/DictationBox'
 import EmailConsentSendCard from './components/EmailConsentSendCard'
 import { useAuth, getHomeRouteForRole } from './context/AuthContext'
 import { useLanguage } from './context/LanguageContext'
-
-const API = 'http://localhost:8000'
+import { API_BASE as API } from './config'
 const SPEECH = { en: 'en-IN', te: 'te-IN', hi: 'hi-IN' }
 const LANGS = [
   { code: 'te', label: 'తెలుగు' },
