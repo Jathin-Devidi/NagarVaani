@@ -14,7 +14,7 @@ const GREEN_ROAD_FALLBACK =
   'https://images.unsplash.com/photo-1634887070592-d09166bc0733?auto=format&fit=crop&w=900&q=80'
 
 const DRAINAGE_OVERFLOW_FALLBACK =
-  'https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=900&q=80'
+  'https://upload.wikimedia.org/wikipedia/commons/0/00/Sewer_drains._Ajmer._india.jpg'
 
 const TESTIMONIALS = [
   {
