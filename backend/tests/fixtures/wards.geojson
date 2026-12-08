@@ -1,0 +1,48 @@
+{
+  "type": "FeatureCollection",
+  "version": "fixture-2026.1",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "ward_id": "114",
+        "ward_name": "KPHB Colony",
+        "zone": "Kukatpally",
+        "circle": "Circle 24",
+        "authority_id": "ghmc"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[78.390, 17.485], [78.410, 17.485], [78.410, 17.505], [78.390, 17.505], [78.390, 17.485]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ward_id": "115",
+        "ward_name": "Balaji Nagar",
+        "zone": "Kukatpally",
+        "circle": "Circle 24",
+        "authority_id": "ghmc"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[78.410, 17.485], [78.430, 17.485], [78.430, 17.505], [78.410, 17.505], [78.410, 17.485]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ward_id": "116",
+        "ward_name": "Allwyn Colony",
+        "zone": "Kukatpally",
+        "circle": "Circle 24",
+        "authority_id": "ghmc"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[78.390, 17.465], [78.410, 17.465], [78.410, 17.485], [78.390, 17.485], [78.390, 17.465]]]
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "disclaimer": {
+    "en": "NagarVaani is not a substitute for emergency services. In immediate danger, call 112.",
+    "te": "నగర్‌వాణి అత్యవసర సేవలకు ప్రత్యామ్నాయం కాదు. వెంటనే ప్రమాదం ఉంటే 112కి కాల్ చేయండి.",
+    "hi": "नगरवाणी आपातकालीन सेवाओं का विकल्प नहीं है। तत्काल खतरे में 112 पर कॉल करें।"
+  },
+  "emergency": {
+    "en": "This looks dangerous. Call 112 now and move to a safe place.",
+    "te": "ఇది ప్రమాదకరంగా ఉంది. వెంటనే 112కి కాల్ చేసి సురక్షితమైన చోటికి వెళ్ళండి.",
+    "hi": "यह खतरनाक लगता है। अभी 112 पर कॉल करें और सुरक्षित जगह जाएँ।"
+  },
+  "sewage_contact": {
+    "en": "Keep children away from the water. Wash hands with soap if you touch it. If anyone has fever, vomiting or loose motions, see a doctor.",
+    "te": "పిల్లలను ఆ నీటి నుండి దూరంగా ఉంచండి. తాకితే సబ్బుతో చేతులు కడుక్కోండి. జ్వరం, వాంతులు లేదా విరేచనాలు ఉంటే డాక్టర్‌ని కలవండి.",
+    "hi": "बच्चों को उस पानी से दूर रखें। छू लें तो साबुन से हाथ धोएँ। बुखार, उल्टी या दस्त हो तो डॉक्टर को दिखाएँ।"
+  },
+  "water_in_homes": {
+    "en": "Move children and elderly people to a dry, higher place. Keep electrical items away from the water. Do not walk through the water.",
+    "te": "పిల్లలను, వృద్ధులను పొడిగా, ఎత్తుగా ఉన్న చోటికి తీసుకెళ్లండి. కరెంటు వస్తువులను నీటికి దూరంగా ఉంచండి. ఆ నీటిలో నడవకండి.",
+    "hi": "बच्चों और बुज़ुर्गों को सूखी, ऊँची जगह पर ले जाएँ। बिजली के सामान को पानी से दूर रखें। उस पानी में न चलें।"
+  },
+  "drinking_water": {
+    "en": "Until the problem is fixed, boil your drinking water or use safe water.",
+    "te": "సమస్య పరిష్కారమయ్యే వరకు తాగే నీటిని మరిగించండి లేదా సురక్షితమైన నీటిని వాడండి.",
+    "hi": "समस्या ठीक होने तक पीने का पानी उबालें या सुरक्षित पानी इस्तेमाल करें।"
+  },
+  "road_hazard": {
+    "en": "Stay away from the damaged spot. Warn children and drivers.",
+    "te": "పాడైన చోటుకు దూరంగా ఉండండి. పిల్లలను, వాహనదారులను హెచ్చరించండి.",
+    "hi": "खराब जगह से दूर रहें। बच्चों और वाहन चालकों को सावधान करें।"
+  },
+  "streetlight_hazard": {
+    "en": "Avoid dark stretches alone at night and do not touch damaged streetlight poles or loose wires.",
+    "te": "రాత్రిపూట చీకటి రోడ్లలో జాగ్రత్తగా ఉండండి. పాడైన వీధి దీపపు స్తంభాలను లేదా తీగలను తాకవద్దు.",
+    "hi": "रात में अंधेरे रास्तों पर सावधान रहें और टूटे खंभों या खुले तारों को न छुएँ।"
+  }
+}

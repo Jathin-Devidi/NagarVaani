@@ -1,0 +1,83 @@
+{
+  "ghmc": {
+    "name": {
+      "en": "Greater Hyderabad Municipal Corporation (GHMC)",
+      "te": "గ్రేటర్ హైదరాబాద్ మున్సిపల్ కార్పొరేషన్ (GHMC)",
+      "hi": "ग्रेटर हैदराबाद नगर निगम (GHMC)"
+    },
+    "departments": {
+      "drain_overflow": {
+        "en": "HMWSSB & GHMC Sewerage/Drainage Wing",
+        "te": "HMWSSB మరియు GHMC సీవరేజ్ విభాగం",
+        "hi": "HMWSSB और GHMC सीवरेज विभाग"
+      },
+      "water_logging": {
+        "en": "GHMC Monsoon Emergency & Storm Water Drains",
+        "te": "GHMC మాన్సూన్ మరియు స్టార్మ్ వాటర్ డ్రైన్స్ విభాగం",
+        "hi": "GHMC मानसून और स्टॉर्म वाटर ड्रेन विभाग"
+      },
+      "streetlight": {
+        "en": "GHMC Electrical & Street Lighting Wing",
+        "te": "GHMC వీధి దీపాల విభాగం",
+        "hi": "GHMC स्ट्रीट लाइट विभाग"
+      },
+      "garbage": {
+        "en": "GHMC Sanitation & Solid Waste Wing",
+        "te": "GHMC పారిశుధ్య విభాగం",
+        "hi": "GHMC स्वच्छता विभाग"
+      },
+      "road_damage": {
+        "en": "GHMC Engineering & Roads Wing",
+        "te": "GHMC ఇంజనీరింగ్ (రోడ్లు)",
+        "hi": "GHMC इंजीनियरिंग (सड़कें)"
+      },
+      "other": {
+        "en": "GHMC General Grievance Cell",
+        "te": "GHMC సాధారణ ఫిర్యాదులు",
+        "hi": "GHMC सामान्य शिकायतें"
+      }
+    },
+    "escalation_path": [
+      "{ward_label} Assistant Engineer / Ward Office",
+      "{zone_label} Zonal Commissioner Office",
+      "GHMC Head Office (Commissioner)",
+      "Families affected / Public Grievance Portal"
+    ],
+    "contact": {
+      "email": null,
+      "email_note": "TODO verify official ward/zonal grievance email",
+      "phone": "040-2111-1111",
+      "phone_verified_source": "news report, re-verify",
+      "twitter_handle": null,
+      "twitter_note": "TODO verify official handle",
+      "app_name": "MyGHMC"
+    },
+    "dispatch": ["email", "handoff"]
+  },
+  "unknown": {
+    "name": {
+      "en": "Unknown Civic Authority",
+      "te": "గుర్తించబడని స్థానిక సంస్థ",
+      "hi": "अज्ञात स्थानीय निकाय"
+    },
+    "departments": {
+      "other": {
+        "en": "Local Municipal / Gram Panchayat Office",
+        "te": "స్థానిక మున్సిపల్ / గ్రామ పంచాయతీ కార్యాలయం",
+        "hi": "स्थानीय नगर पालिका / ग्राम पंचायत कार्यालय"
+      }
+    },
+    "escalation_path": [
+      "Local Ward / Panchayat Office",
+      "District Collectorate Grievance Cell"
+    ],
+    "contact": {
+      "email": null,
+      "phone": null,
+      "twitter_handle": null,
+      "app_name": null
+    },
+    "guidance": "We couldn't determine your civic authority from this location. Here is how to find it: check your property tax receipt, municipal ward portal, or use the hand-off package below.",
+    "dispatch": ["handoff", "email"]
+  }
+}

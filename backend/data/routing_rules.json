@@ -1,0 +1,12 @@
+{
+  "issue_routing": {
+    "road_damage": { "primary": ["circle"], "cc": ["zone"] },
+    "garbage": { "primary": ["circle"], "cc": ["zone"] },
+    "streetlight": { "primary": ["circle"], "cc": ["zone"] },
+    "footpath": { "primary": ["circle"], "cc": ["zone"] },
+    "drain_overflow": { "primary": ["circle"], "cc": ["zone"], "add_hmwssb_on_sewage": true },
+    "water_logging": { "primary": ["circle"], "cc": ["zone"], "add_hmwssb_on_sewage": true },
+    "other": { "primary": ["circle"], "cc": ["zone"] }
+  },
+  "escalation_chain": ["circle", "zone", "commissioner", "mayor"]
+}

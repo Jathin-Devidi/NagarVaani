@@ -1,0 +1,51 @@
+{
+  "type": "FeatureCollection",
+  "version": "ghmc-hyderabad-2026.1",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "ward_id": "114", "ward_name": "KPHB Colony", "circle": "Kukatpally", "zone": "Kukatpally", "authority_id": "ghmc" },
+      "geometry": { "type": "Polygon", "coordinates": [[[78.375, 17.475], [78.420, 17.475], [78.420, 17.515], [78.375, 17.515], [78.375, 17.475]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "ward_id": "104", "ward_name": "Kondapur", "circle": "Serilingampally", "zone": "Serilingampally", "authority_id": "ghmc" },
+      "geometry": { "type": "Polygon", "coordinates": [[[78.340, 17.450], [78.375, 17.450], [78.375, 17.485], [78.340, 17.485], [78.340, 17.450]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "ward_id": "105", "ward_name": "Gachibowli", "circle": "Serilingampally", "zone": "West Zone", "authority_id": "ghmc" },
+      "geometry": { "type": "Polygon", "coordinates": [[[78.320, 17.400], [78.375, 17.400], [78.375, 17.450], [78.320, 17.450], [78.320, 17.400]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "ward_id": "107", "ward_name": "Madhapur", "circle": "Serilingampally", "zone": "Serilingampally", "authority_id": "ghmc" },
+      "geometry": { "type": "Polygon", "coordinates": [[[78.375, 17.430], [78.410, 17.430], [78.410, 17.475], [78.375, 17.475], [78.375, 17.430]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "ward_id": "95", "ward_name": "Jubilee Hills", "circle": "Jubilee Hills", "zone": "Khairatabad", "authority_id": "ghmc" },
+      "geometry": { "type": "Polygon", "coordinates": [[[78.395, 17.415], [78.430, 17.415], [78.430, 17.445], [78.395, 17.445], [78.395, 17.415]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "ward_id": "93", "ward_name": "Banjara Hills", "circle": "Khairatabad", "zone": "Khairatabad", "authority_id": "ghmc" },
+      "geometry": { "type": "Polygon", "coordinates": [[[78.430, 17.405], [78.465, 17.405], [78.465, 17.435], [78.430, 17.435], [78.430, 17.405]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "ward_id": "145", "ward_name": "Secunderabad", "circle": "Secunderabad", "zone": "Secunderabad", "authority_id": "ghmc" },
+      "geometry": { "type": "Polygon", "coordinates": [[[78.475, 17.425], [78.525, 17.425], [78.525, 17.470], [78.475, 17.470], [78.475, 17.425]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "ward_id": "51", "ward_name": "Charminar", "circle": "Charminar", "zone": "Charminar", "authority_id": "ghmc" },
+      "geometry": { "type": "Polygon", "coordinates": [[[78.455, 17.345], [78.495, 17.345], [78.495, 17.380], [78.455, 17.380], [78.455, 17.345]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "ward_id": "19", "ward_name": "L.B. Nagar", "circle": "L.B. Nagar", "zone": "L.B. Nagar", "authority_id": "ghmc" },
+      "geometry": { "type": "Polygon", "coordinates": [[[78.530, 17.330], [78.580, 17.330], [78.580, 17.375], [78.530, 17.375], [78.530, 17.330]]] }
+    }
+  ]
+}

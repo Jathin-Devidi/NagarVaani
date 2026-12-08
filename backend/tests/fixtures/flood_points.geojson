@@ -1,0 +1,28 @@
+{
+  "type": "FeatureCollection",
+  "version": "fixture-2026.1",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "KPHB Metro Pillar 1156 Low-Lying Culvert",
+        "source": "Fixture Flood Points"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [78.3996, 17.4948]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Allwyn Colony Junction",
+        "source": "Fixture Flood Points"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [78.4020, 17.4750]
+      }
+    }
+  ]
+}

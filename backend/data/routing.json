@@ -1,0 +1,72 @@
+{
+  "drain_overflow": {
+    "dept_en": "HMWSSB (Sewerage & Drainage)",
+    "dept_te": "హైదరాబాద్ మెట్రోపాలిటన్ వాటర్ సప్లై అండ్ సీవరేజ్ బోర్డు (సీవరేజ్)",
+    "dept_hi": "हैदराबाद मेट्रोपॉलिटन वाटर सप्लाई एंड सीवरेज बोर्ड (सीवरेज)",
+    "email": "sewerage-ward@nagarvaani.local",
+    "escalation": ["Ward Officer", "Zonal Commissioner", "Municipal Commissioner", "Public Grievance Portal"]
+  },
+  "water_logging": {
+    "dept_en": "GHMC (Engineering & Storm Water Drains)",
+    "dept_te": "గ్రేటర్ హైదరాబాద్ మున్సిపల్ కార్పొరేషన్ (GHMC), ఇంజనీరింగ్",
+    "dept_hi": "ग्रेटर हैदराबाद नगर निगम (GHMC), इंजीनियरिंग",
+    "email": "stormwater@nagarvaani.local",
+    "escalation": ["Ward Officer", "Zonal Commissioner", "Municipal Commissioner", "Public Grievance Portal"]
+  },
+  "streetlight": {
+    "dept_en": "GHMC (Electrical & Street Lighting)",
+    "dept_te": "GHMC, వీధి దీపాల విభాగం",
+    "dept_hi": "GHMC, स्ट्रीट लाइट विभाग",
+    "email": "electrical@nagarvaani.local",
+    "escalation": ["Ward Officer", "Zonal Commissioner", "Municipal Commissioner"]
+  },
+  "garbage": {
+    "dept_en": "GHMC (Sanitation & Solid Waste)",
+    "dept_te": "GHMC, పారిశుధ్య విభాగం",
+    "dept_hi": "GHMC, स्वच्छता विभाग",
+    "email": "sanitation@nagarvaani.local",
+    "escalation": ["Sanitary Inspector", "Zonal Commissioner", "Municipal Commissioner"]
+  },
+  "road_damage": {
+    "dept_en": "GHMC (Engineering & Roads)",
+    "dept_te": "GHMC, ఇంజనీరింగ్ (రోడ్లు)",
+    "dept_hi": "GHMC, इंजीनियरिंग (सड़कें)",
+    "email": "roads@nagarvaani.local",
+    "escalation": ["Ward Officer", "Zonal Commissioner", "Municipal Commissioner"]
+  },
+  "sewage_overflow": {
+    "dept_en": "HMWSSB (Sewerage & Drainage)",
+    "dept_te": "హైదరాబాద్ మెట్రోపాలిటన్ వాటర్ సప్లై అండ్ సీవరేజ్ బోర్డు (సీవరేజ్)",
+    "dept_hi": "हैदराबाद मेट्रोपॉलिटन वाटर सप्लाई एंड सीवरेज बोर्ड (सीवरेज)",
+    "email": "sewerage-ward@nagarvaani.local",
+    "escalation": ["Ward Officer", "Zonal Commissioner", "Municipal Commissioner", "Public Grievance Portal"]
+  },
+  "blocked_storm_drain": {
+    "dept_en": "GHMC (Engineering & Storm Water Drains)",
+    "dept_te": "గ్రేటర్ హైదరాబాద్ మున్సిపల్ కార్పొరేషన్ (GHMC), ఇంజనీరింగ్",
+    "dept_hi": "ग्रेटर हैदराबाद नगर निगम (GHMC), इंजीनियरिंग",
+    "email": "stormwater@nagarvaani.local",
+    "escalation": ["Ward Officer", "Zonal Commissioner", "Municipal Commissioner"]
+  },
+  "garbage_in_drain": {
+    "dept_en": "GHMC (Sanitation & Solid Waste)",
+    "dept_te": "GHMC, పారిశుధ్య విభాగం",
+    "dept_hi": "GHMC, स्वच्छता विभाग",
+    "email": "sanitation@nagarvaani.local",
+    "escalation": ["Sanitary Inspector", "Zonal Commissioner", "Municipal Commissioner"]
+  },
+  "water_supply": {
+    "dept_en": "HMWSSB (Water Supply)",
+    "dept_te": "హైదరాబాద్ మెట్రోపాలిటన్ వాటర్ సప్లై అండ్ సీవరేజ్ బోర్డు (నీటి సరఫరా)",
+    "dept_hi": "हैदराबाद मेट्रोपॉलिटन वाटर सप्लाई एंड सीवरेज बोर्ड (जल आपूर्ति)",
+    "email": "watersupply@nagarvaani.local",
+    "escalation": ["Section Manager", "Divisional Manager", "Municipal Commissioner"]
+  },
+  "other": {
+    "dept_en": "GHMC (General Grievance Cell)",
+    "dept_te": "GHMC, సాధారణ ఫిర్యాదులు",
+    "dept_hi": "GHMC, सामान्य शिकायतें",
+    "email": "grievance@nagarvaani.local",
+    "escalation": ["Ward Officer", "Zonal Commissioner", "Public Grievance Portal"]
+  }
+}

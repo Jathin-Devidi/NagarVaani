@@ -1,0 +1,89 @@
+{
+  "_instructions": "Verify every email against https://www.ghmc.gov.in (Key Contacts / Telephone Directory) and https://www.hyderabadwater.gov.in before setting verified=true. Never infer addresses from naming patterns; use scripts/fetch_recipients.py to pull circle Deputy Commissioners.",
+  "recipients": [
+    {
+      "authority_id": "ghmc",
+      "office_name": "Commissioner, GHMC",
+      "role": "commissioner",
+      "zone": "",
+      "circle": "",
+      "email": "commissioner-ghmc@gov.in",
+      "source_url": "https://www.ghmc.gov.in",
+      "retrieved_on": "2026-12-08",
+      "verified": false,
+      "verified_by": ""
+    },
+    {
+      "authority_id": "ghmc",
+      "office_name": "Mayor, GHMC",
+      "role": "mayor",
+      "zone": "",
+      "circle": "",
+      "email": "mayor.ghmc@gov.in",
+      "source_url": "https://www.ghmc.gov.in",
+      "retrieved_on": "2026-12-08",
+      "verified": false,
+      "verified_by": ""
+    },
+    {
+      "authority_id": "ghmc",
+      "office_name": "Zonal Commissioner, L.B. Nagar Zone",
+      "role": "zone",
+      "zone": "L.B. Nagar",
+      "circle": "",
+      "email": "zce.ghmc@gmail.com",
+      "source_url": "https://www.ghmc.gov.in",
+      "retrieved_on": "2026-12-08",
+      "verified": false,
+      "verified_by": ""
+    },
+    {
+      "authority_id": "ghmc",
+      "office_name": "Zonal Commissioner, Kukatpally Zone",
+      "role": "zone",
+      "zone": "Kukatpally",
+      "circle": "",
+      "email": "zckz.ghmc@gmail.com",
+      "source_url": "https://www.ghmc.gov.in",
+      "retrieved_on": "2026-12-08",
+      "verified": false,
+      "verified_by": ""
+    },
+    {
+      "authority_id": "ghmc",
+      "office_name": "Zonal Commissioner, Charminar Zone",
+      "role": "zone",
+      "zone": "Charminar",
+      "circle": "",
+      "email": "zcs.ghmc@gmail.com",
+      "source_url": "https://www.ghmc.gov.in",
+      "retrieved_on": "2026-12-08",
+      "verified": false,
+      "verified_by": ""
+    },
+    {
+      "authority_id": "ghmc",
+      "office_name": "Zonal Commissioner, Serilingampally Zone",
+      "role": "zone",
+      "zone": "Serilingampally",
+      "circle": "",
+      "email": "zc.west.ghmc@gmail.com",
+      "source_url": "https://www.ghmc.gov.in",
+      "retrieved_on": "2026-12-08",
+      "verified": false,
+      "verified_by": ""
+    },
+    {
+      "authority_id": "hmwssb",
+      "office_name": "HMWSSB Customer Support",
+      "role": "hmwssb",
+      "zone": "",
+      "circle": "",
+      "email": "customer-support@hyderabadwater.gov.in",
+      "source_url": "https://www.hyderabadwater.gov.in",
+      "retrieved_on": "2026-12-08",
+      "verified": false,
+      "verified_by": ""
+    }
+  ]
+}

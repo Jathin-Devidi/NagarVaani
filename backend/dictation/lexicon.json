@@ -1,0 +1,8 @@
+{
+  "terms": {
+    "en": ["drainage", "sewage", "waterlogging", "manhole", "streetlight", "garbage", "pothole", "GHMC", "HMWSSB", "112"],
+    "te": ["డ్రైనేజీ", "మురుగు", "నీళ్లు", "వీధి దీపం", "చెత్త", "గుంత", "కాలువ", "ఇంట్లోకి"],
+    "hi": ["नाली", "सीवर", "जलभराव", "स्ट्रीट लाइट", "कचरा", "गड्ढा", "पानी", "घर में"]
+  },
+  "localities": ["KPHB", "Kukatpally", "Madhapur", "Allwyn Colony", "Miyapur", "Secunderabad", "Forum Mall"]
+}
