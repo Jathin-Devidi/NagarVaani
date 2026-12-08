@@ -13,8 +13,8 @@ const CHARMINAR_FALLBACK =
 const GREEN_ROAD_FALLBACK =
   'https://commons.wikimedia.org/wiki/Special:FilePath/Outer_Ring_Road,_Hyderabad.jpg?width=1280'
 
-const DRAINAGE_OVERFLOW_IMAGE =
-  'https://commons.wikimedia.org/wiki/Special:FilePath/Flooding_in_Mumbai,_India_2017.jpg?width=900'
+const DRAINAGE_OVERFLOW_FALLBACK =
+  'https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=900&q=80'
 
 const TESTIMONIALS = [
   {
@@ -427,12 +427,17 @@ export default function LandingPage({
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 md:col-span-5">
-            <div className="relative overflow-hidden rounded-3xl border border-red-200 bg-red-50 shadow-sm">
+            <div className="relative min-h-[16rem] overflow-hidden rounded-3xl border border-red-200 bg-gradient-to-br from-red-100 via-amber-50 to-stone-200 shadow-sm">
               <img
-                src={DRAINAGE_OVERFLOW_IMAGE}
+                src="/drainage-overflow.jpg"
                 alt="Drainage overflow on urban street before civic action"
                 onError={(e) => {
-                  e.currentTarget.style.display = 'none'
+                  if (e.currentTarget.dataset.fallbackApplied) {
+                    e.currentTarget.style.display = 'none'
+                    return
+                  }
+                  e.currentTarget.dataset.fallbackApplied = 'true'
+                  e.currentTarget.src = DRAINAGE_OVERFLOW_FALLBACK
                 }}
                 className="h-64 w-full object-cover"
               />
