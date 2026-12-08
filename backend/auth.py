@@ -1,5 +1,6 @@
 import hashlib
 import hmac
+import os
 import random
 import secrets
 from datetime import datetime, timedelta, timezone
@@ -8,6 +9,10 @@ import db
 
 COOKIE_NAME = "nv_session"
 ALLOWED_ROLES = {"citizen", "officer", "admin"}
+
+
+def _is_cross_site_https() -> bool:
+    return bool(os.getenv("RENDER") or os.getenv("COOKIE_SECURE", "").lower() == "true")
 
 
 def hash_password(password: str) -> str:
@@ -78,19 +83,26 @@ def issue_session(user_id: str, remember_me: bool = False) -> str:
 
 def set_session_cookie(response: Response, token: str, remember_me: bool = False):
     max_age = 30 * 86400 if remember_me else 86400
+    cross_site = _is_cross_site_https()
     response.set_cookie(
         key=COOKIE_NAME,
         value=token,
         httponly=True,
-        samesite="lax",
-        secure=False,
+        samesite="none" if cross_site else "lax",
+        secure=cross_site,
         max_age=max_age,
         path="/",
     )
 
 
 def clear_session_cookie(response: Response):
-    response.delete_cookie(key=COOKIE_NAME, path="/")
+    cross_site = _is_cross_site_https()
+    response.delete_cookie(
+        key=COOKIE_NAME,
+        path="/",
+        samesite="none" if cross_site else "lax",
+        secure=cross_site,
+    )
 
 
 def generate_otp(identifier: str, purpose: str) -> str:
